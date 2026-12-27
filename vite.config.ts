@@ -1,10 +1,11 @@
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 
-const isGitHubPages = process.env.GITHUB_PAGES === "true";
-
-export default defineConfig({
-  base: isGitHubPages ? "/MuthuKumarKoodalingam/" : "/",
-  plugins: [react(), tailwindcss()],
+export default defineConfig(({ mode }) => {
+  const isGitHubPages = loadEnv(mode, ".", "GITHUB_PAGES")["GITHUB_PAGES"] === "true";
+  return {
+    base: isGitHubPages ? "/MuthuKumarKoodalingam/" : "/",
+    plugins: [react(), tailwindcss()],
+  };
 });
