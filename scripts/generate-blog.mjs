@@ -1,32 +1,33 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import fs from "node:fs";
+import path from "node:path";
 
 const root = process.cwd();
-const contentDir = path.join(root, 'content', 'karate');
-const publicDir = path.join(root, 'public');
-const blogDir = path.join(publicDir, 'blog');
-const site = 'https://muthukumarkoodalingam.com';
+const contentDir = path.join(root, "content", "karate");
+const publicDir = path.join(root, "public");
+const blogDir = path.join(publicDir, "blog");
+const site = "https://muthukumarkoodalingam.com";
 
 fs.mkdirSync(blogDir, { recursive: true });
 
-const escapeHtml = (value = '') => value
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
-  .replaceAll('"', '&quot;');
+const escapeHtml = (value = "") =>
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 
 function parseFrontmatter(source) {
-  if (!source.startsWith('---\n')) return { meta: {}, body: source };
-  const end = source.indexOf('\n---\n', 4);
+  if (!source.startsWith("---\n")) return { meta: {}, body: source };
+  const end = source.indexOf("\n---\n", 4);
   if (end === -1) return { meta: {}, body: source };
-  const raw = source.slice(4, end).split('\n');
+  const raw = source.slice(4, end).split("\n");
   const meta = {};
   for (const line of raw) {
-    const i = line.indexOf(':');
+    const i = line.indexOf(":");
     if (i === -1) continue;
     const key = line.slice(0, i).trim();
     let value = line.slice(i + 1).trim();
-    value = value.replace(/^['\"]|['\"]$/g, '');
+    value = value.replace(/^['\"]|['\"]$/g, "");
     meta[key] = value;
   }
   return { meta, body: source.slice(end + 5) };
@@ -34,40 +35,42 @@ function parseFrontmatter(source) {
 
 function inlineMarkdown(text) {
   return escapeHtml(text)
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" rel="noreferrer">$1</a>')
     .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" rel="noreferrer">$1</a>');
 }
 
 function markdownToHtml(markdown) {
-  const lines = markdown.replace(/\r/g, '').split('\n');
+  const lines = markdown.replace(/\r/g, "").split("\n");
   const out = [];
   let inCode = false;
-  let codeLang = '';
+  let codeLang = "";
   let code = [];
   let list = [];
   let paragraph = [];
 
   const flushParagraph = () => {
     if (!paragraph.length) return;
-    out.push(`<p>${inlineMarkdown(paragraph.join(' '))}</p>`);
+    out.push(`<p>${inlineMarkdown(paragraph.join(" "))}</p>`);
     paragraph = [];
   };
   const flushList = () => {
     if (!list.length) return;
-    out.push(`<ul>${list.map((item) => `<li>${inlineMarkdown(item)}</li>`).join('')}</ul>`);
+    out.push(`<ul>${list.map((item) => `<li>${inlineMarkdown(item)}</li>`).join("")}</ul>`);
     list = [];
   };
   const flushCode = () => {
-    out.push(`<pre><code${codeLang ? ` class="language-${escapeHtml(codeLang)}"` : ''}>${escapeHtml(code.join('\n'))}</code></pre>`);
+    out.push(
+      `<pre><code${codeLang ? ` class="language-${escapeHtml(codeLang)}"` : ""}>${escapeHtml(code.join("\n"))}</code></pre>`,
+    );
     code = [];
-    codeLang = '';
+    codeLang = "";
   };
 
   for (const line of lines) {
-    if (line.startsWith('```')) {
+    if (line.startsWith("```")) {
       flushParagraph();
       flushList();
       if (!inCode) {
@@ -94,11 +97,14 @@ function markdownToHtml(markdown) {
       flushList();
       const level = Math.min(heading[1].length + 1, 5);
       const text = heading[2];
-      const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const id = text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
       out.push(`<h${level} id="${id}">${inlineMarkdown(text)}</h${level}>`);
       continue;
     }
-    if (line.startsWith('> ')) {
+    if (line.startsWith("> ")) {
       flushParagraph();
       flushList();
       out.push(`<blockquote>${inlineMarkdown(line.slice(2))}</blockquote>`);
@@ -115,7 +121,7 @@ function markdownToHtml(markdown) {
   flushParagraph();
   flushList();
   if (inCode) flushCode();
-  return out.join('\n');
+  return out.join("\n");
 }
 
 const styles = `
@@ -124,15 +130,19 @@ const styles = `
 
 const navigation = `<nav aria-label="Primary"><div class="nav"><a class="brand" href="/">Muthu Kumar</a><div class="nav-links"><a href="/">Home</a><a href="/#projects">Projects</a><a href="/#experience">Experience</a><a href="/blog/" aria-current="page">Notes</a><a class="external" href="https://github.com/mov2day" target="_blank" rel="noreferrer">GitHub ↗</a></div></div></nav>`;
 
-const wrap = ({ title, description = '', canonical, body, type = 'article' }) => `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${canonical}"><style>${styles}</style></head><body>${navigation}${body}<footer>QA architecture · API testing · AI-assisted engineering</footer></body></html>`;
+const wrap = ({ title, description = "", canonical, body, type = "article" }) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${canonical}"><meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(description)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${canonical}"><style>${styles}</style><link rel="stylesheet" href="/editorial.css"></head><body>${navigation}${body}<footer>QA architecture · API testing · AI-assisted engineering</footer></body></html>`;
 
 const posts = fs.existsSync(contentDir)
-  ? fs.readdirSync(contentDir).filter((name) => name.endsWith('.md')).map((name) => {
-      const source = fs.readFileSync(path.join(contentDir, name), 'utf8');
-      const { meta, body } = parseFrontmatter(source);
-      return { meta, body, source };
-    }).filter(({ meta }) => meta.published !== 'false' && meta.slug)
+  ? fs
+      .readdirSync(contentDir)
+      .filter((name) => name.endsWith(".md"))
+      .map((name) => {
+        const source = fs.readFileSync(path.join(contentDir, name), "utf8");
+        const { meta, body } = parseFrontmatter(source);
+        return { meta, body, source };
+      })
+      .filter(({ meta }) => meta.published !== "false" && meta.slug)
   : [];
 
 posts.sort((a, b) => String(b.meta.date).localeCompare(String(a.meta.date)));
@@ -141,20 +151,40 @@ for (const post of posts) {
   const canonical = `${site}/blog/${post.meta.slug}/`;
   const dir = path.join(blogDir, post.meta.slug);
   fs.mkdirSync(dir, { recursive: true });
-  const body = `<main><a class="article-back" href="/blog/">← All engineering notes</a><div class="eyebrow">Karate · API testing · Test engineering</div><h1>${escapeHtml(post.meta.title)}</h1><p class="lede">${escapeHtml(post.meta.description || '')}</p><div class="meta">${escapeHtml(post.meta.date || '')} · Muthu Kumar Koodalingam</div><article class="article">${markdownToHtml(post.body)}</article><div class="cta"><strong>Karate Test Management</strong><p>Open-source VS Code workspace for generating, running, analysing and maintaining Karate API tests.</p><p><a href="https://github.com/mov2day/KaratePlugin">GitHub</a> · <a href="https://marketplace.visualstudio.com/items?itemName=MuthuKumarKoodalingam.karate-test-generator">VS Code Marketplace</a></p></div></main>`;
-  fs.writeFileSync(path.join(dir, 'index.html'), wrap({ title: post.meta.title, description: post.meta.description, canonical, body }));
+  const body = `<main><a class="article-back" href="/blog/">← All engineering notes</a><div class="eyebrow">Karate · API testing · Test engineering</div><h1>${escapeHtml(post.meta.title)}</h1><p class="lede">${escapeHtml(post.meta.description || "")}</p><div class="meta">${escapeHtml(post.meta.date || "")} · Muthu Kumar Koodalingam</div><article class="article">${markdownToHtml(post.body)}</article><div class="cta"><strong>Karate Workbench</strong><p>Open-source VS Code workspace for generating, running, analysing and maintaining Karate API tests.</p><p><a href="https://github.com/mov2day/KaratePlugin">GitHub</a> · <a href="https://marketplace.visualstudio.com/items?itemName=MuthuKumarKoodalingam.karate-test-generator">VS Code Marketplace</a></p></div></main>`;
+  fs.writeFileSync(
+    path.join(dir, "index.html"),
+    wrap({ title: post.meta.title, description: post.meta.description, canonical, body }),
+  );
 }
 
-const cards = posts.map((post) => `<a class="card" href="/blog/${post.meta.slug}/"><div class="eyebrow">${escapeHtml(post.meta.date || '')}</div><h2>${escapeHtml(post.meta.title)}</h2><p>${escapeHtml(post.meta.description || '')}</p></a>`).join('');
-fs.writeFileSync(path.join(blogDir, 'index.html'), wrap({
-  title: 'Engineering Notes — Muthu Kumar Koodalingam',
-  description: 'Practical notes on Karate, API testing, QA architecture and trustworthy AI-assisted test engineering.',
-  canonical: `${site}/blog/`,
-  type: 'website',
-  body: `<main><div class="eyebrow">Engineering Notes</div><h1>Testing ideas that survive contact with real systems.</h1><p class="lede">Practical writing on Karate, API automation, quality architecture and AI-assisted engineering.</p><div class="hero-actions"><a class="button primary" href="#articles">Browse articles ↓</a><a class="button" href="/">View portfolio</a></div><div class="grid" id="articles">${cards}</div></main>`
-}));
+const cards = posts
+  .map(
+    (post) =>
+      `<a class="card" href="/blog/${post.meta.slug}/"><div class="eyebrow">${escapeHtml(post.meta.date || "")}</div><h2>${escapeHtml(post.meta.title)}</h2><p>${escapeHtml(post.meta.description || "")}</p></a>`,
+  )
+  .join("");
+fs.writeFileSync(
+  path.join(blogDir, "index.html"),
+  wrap({
+    title: "Engineering Notes — Muthu Kumar Koodalingam",
+    description:
+      "Practical notes on Karate, API testing, QA architecture and trustworthy AI-assisted test engineering.",
+    canonical: `${site}/blog/`,
+    type: "website",
+    body: `<main><div class="eyebrow">Engineering Notes</div><h1>What can a passing test miss?</h1><p class="lede">Practical writing on Karate, API automation, quality architecture and AI-assisted engineering.</p><div class="hero-actions"><a class="button primary" href="#articles">Browse articles ↓</a><a class="button" href="/">View portfolio</a></div><div class="grid" id="articles">${cards}</div></main>`,
+  }),
+);
 
-const rssItems = posts.map((post) => `<item><title><![CDATA[${post.meta.title}]]></title><link>${site}/blog/${post.meta.slug}/</link><guid>${site}/blog/${post.meta.slug}/</guid><pubDate>${new Date(`${post.meta.date}T12:00:00Z`).toUTCString()}</pubDate><description><![CDATA[${post.meta.description || ''}]]></description></item>`).join('');
-fs.writeFileSync(path.join(publicDir, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Muthu Kumar — Engineering Notes</title><link>${site}/blog/</link><description>Karate, API testing, QA architecture and AI-assisted engineering.</description>${rssItems}</channel></rss>`);
+const rssItems = posts
+  .map(
+    (post) =>
+      `<item><title><![CDATA[${post.meta.title}]]></title><link>${site}/blog/${post.meta.slug}/</link><guid>${site}/blog/${post.meta.slug}/</guid><pubDate>${new Date(`${post.meta.date}T12:00:00Z`).toUTCString()}</pubDate><description><![CDATA[${post.meta.description || ""}]]></description></item>`,
+  )
+  .join("");
+fs.writeFileSync(
+  path.join(publicDir, "rss.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Muthu Kumar — Engineering Notes</title><link>${site}/blog/</link><description>Karate, API testing, QA architecture and AI-assisted engineering.</description>${rssItems}</channel></rss>`,
+);
 
 console.log(`Generated ${posts.length} blog post(s).`);

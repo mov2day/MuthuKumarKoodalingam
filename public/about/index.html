@@ -68,7 +68,7 @@
     </script>
     <style>
       :root{color-scheme:dark;--bg:#101215;--panel:#171a1f;--text:#f5f5f0;--muted:#a7adb6;--line:#2b3038;--accent:#5ed49a}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent)}nav{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line);background:rgba(16,18,21,.92);backdrop-filter:blur(14px)}.nav{max-width:1120px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:28px}.brand{font-size:14px;font-weight:700;text-decoration:none;color:var(--text)}.nav-links{display:flex;gap:22px;font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}.nav-links a{text-decoration:none;color:var(--muted)}.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text)}main{max-width:900px;margin:auto;padding:72px 24px 96px}.eyebrow{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-.055em;margin:18px 0 28px}h2{font-size:30px;line-height:1.15;letter-spacing:-.03em;margin-top:54px}.lede{font-size:22px;color:var(--muted);max-width:760px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}.card{padding:22px;border:1px solid var(--line);background:var(--panel);border-radius:12px}.card h3{margin:0 0 10px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px}.project-list{display:grid;gap:12px;margin-top:26px}.project{display:block;padding:20px;border:1px solid var(--line);background:var(--panel);border-radius:10px;text-decoration:none;color:var(--text)}.project:hover{border-color:var(--accent)}.project strong{display:block;margin-bottom:6px}.project span{color:var(--muted);font-size:15px}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.button{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}.button.primary{background:var(--text);color:var(--bg);border-color:var(--text)}footer{border-top:1px solid var(--line);padding:26px 24px;text-align:center;color:var(--muted);font-size:13px}@media(max-width:700px){.nav{align-items:flex-start;flex-direction:column;gap:10px}.nav-links{width:100%;overflow-x:auto;gap:14px}.grid{grid-template-columns:1fr}main{padding-top:50px}}
-    </style>
+    </style><link rel="stylesheet" href="/editorial.css">
   </head>
   <body>
     <nav aria-label="Primary">
@@ -86,26 +86,18 @@
     <main>
       <div class="eyebrow">Profile · Quality Engineering</div>
       <h1>Muthu Kumar Koodalingam</h1>
-      <p class="lede">
-        I work on quality engineering systems that make release decisions easier to trust: test automation architecture, API and mobile testing, CI/CD quality gates, observability, developer tooling and practical AI-assisted testing.
-      </p>
-      <p>
-        My work focuses on turning testing from a collection of scripts into an engineering feedback system. That means choosing the right test layer for the risk, making failures explainable, keeping automation maintainable, and building tools that teams can actually own.
-      </p>
-
-      <h2>Areas of work</h2>
-      <div class="grid">
-        <div class="card"><h3>Test automation architecture</h3><p>Component, API, integration and end-to-end strategies designed around risk, feedback speed and maintainability.</p></div>
-        <div class="card"><h3>API testing</h3><p>Karate DSL, OpenAPI-driven workflows, coverage analysis, negative testing, contract thinking and reusable test design.</p></div>
-        <div class="card"><h3>Mobile quality engineering</h3><p>Android component testing, selective device validation and focused end-to-end coverage instead of oversized UI suites.</p></div>
-        <div class="card"><h3>AI-assisted testing</h3><p>Agent workflows, deterministic guardrails, evidence-based generation and using AI where it improves engineering judgment.</p></div>
-        <div class="card"><h3>CI/CD and observability</h3><p>Quality gates, failure triage, actionable reporting and release evidence that reduces the distance from red build to resolution.</p></div>
-        <div class="card"><h3>Developer tooling</h3><p>Open-source plugins, extensions and analysis tools that bring quality feedback closer to engineers.</p></div>
-      </div>
-
+      <p class="lede">I’m a Senior QA Engineer at GLS IT Services in Frankfurt. I define the test strategy for seven logistics applications across three squads and support ten QA engineers.</p>
+      <p>Over 14 years in quality engineering, I’ve worked on banking software, infusion devices and logistics applications. My work often starts with a practical question. Which parts of the system have to be real for a test to catch the defect?</p>
+      <h2>From physical devices to Android components</h2>
+      <p>At HCL, I introduced robotic arms for tests that required physical interaction with infusion devices. At GLS, I took Android checks that could run with controlled service responses and moved them to Robolectric. I kept Appium for journeys that depend on the integrated app.</p>
+      <a href="/#principles">Read both case studies →</a>
+      <h2>Working across squads</h2>
+      <p>I run Espresso and Appium workshops and lead performance testing with k6. I built a dashboard with Python and Grafana so engineers can see how applications behave while a load test is running.</p>
+      <h2>AI-assisted testing</h2>
+      <p>At GLS, I developed reusable GitHub Copilot skills for QA and piloted Playwright workflows in VS Code. Outside work, I built QAControlTower as a prototype to explore how a human reviewer can check an agent’s actions against its approved plan.</p>
       <h2>Selected open-source work</h2>
       <div class="project-list">
-        <a class="project" href="/projects/karate-test-management/"><strong>Karate Test Management</strong><span>A VS Code workspace for Karate test creation, execution, OpenAPI coverage, quality analysis and maintenance.</span></a>
+        <a class="project" href="/projects/karate-test-management/"><strong>Karate Workbench</strong><span>A VS Code workspace for Karate test creation, execution, OpenAPI coverage, quality analysis and maintenance.</span></a>
         <a class="project" href="/projects/unifiedtest/"><strong>UnifiedTest</strong><span>A Gradle-based approach to connecting Java test execution, reporting, telemetry and test-management evidence.</span></a>
         <a class="project" href="/projects/assertiq/"><strong>AssertIQ</strong><span>Static test intelligence for JavaScript, TypeScript and pytest suites, including CI quality gates.</span></a>
         <a class="project" href="/projects/qe-mcp/"><strong>QE-MCP</strong><span>Strategy-driven repository analysis, test planning, validation and quality enforcement for coding agents.</span></a>

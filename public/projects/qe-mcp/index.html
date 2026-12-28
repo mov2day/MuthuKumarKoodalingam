@@ -18,6 +18,7 @@
     <meta name="twitter:title" content="QE-MCP" />
     <meta name="twitter:description" content="Strategy-driven quality enforcement for AI coding agents through MCP." />
     <link rel="stylesheet" href="/projects/project.css" />
+    <link rel="stylesheet" href="/editorial.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -52,8 +53,8 @@
     <main>
       <div class="eyebrow">Open source · MCP · AI quality engineering</div>
       <h1>QE-MCP</h1>
-      <p class="lede">A strategy-driven Model Context Protocol server that gives coding agents repository-specific rules for analysing test gaps, planning tests, validating generated code and enforcing quality gates.</p>
-      <div class="summary"><strong>The problem:</strong> an AI agent can generate syntactically valid tests while missing the repository's architecture, test lanes, naming conventions, coverage expectations or assertion rules. QE-MCP puts a prescriptive quality strategy between the agent and acceptance.</div>
+      <p class="lede">Before an agent writes a test, it needs to know which layer owns the behaviour. QE-MCP gives it access to repository-specific testing rules, validation steps and quality gates.</p>
+      <div class="summary">The server supplies testing guidance to the agent. The execution environment still needs to enforce permissions and verify command results.</div>
 
       <h2>Quality workflow</h2>
       <div class="flow">Load repository-specific strategy

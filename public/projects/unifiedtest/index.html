@@ -18,6 +18,7 @@
     <meta name="twitter:title" content="UnifiedTest" />
     <meta name="twitter:description" content="A Gradle plugin for Java test observability, reporting and telemetry." />
     <link rel="stylesheet" href="/projects/project.css" />
+    <link rel="stylesheet" href="/editorial.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -52,8 +53,8 @@
     <main>
       <div class="eyebrow">Open source · Java · Gradle</div>
       <h1>UnifiedTest</h1>
-      <p class="lede">A Gradle plugin for turning Java test execution into structured reporting and observability signals that are easier to use in local development and CI.</p>
-      <div class="summary"><strong>The problem:</strong> test frameworks can execute well while leaving results fragmented across console output, local reports, telemetry systems and test-management platforms. UnifiedTest provides a common reporting and extension layer around that execution.</div>
+      <p class="lede">I built a common reporting path for JUnit and TestNG. The plugin captures test events in Gradle, writes structured reports and exports execution data through OpenTelemetry.</p>
+      <div class="summary">Teams can keep their existing runners while sharing a reporting format. The plugin writes HTML and JSON reports and can export telemetry to a collector.</div>
 
       <h2>Core capabilities</h2>
       <div class="grid">

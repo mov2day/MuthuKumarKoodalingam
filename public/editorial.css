@@ -1,0 +1,159 @@
+@font-face {
+  font-family: Manrope;
+  src: url("./fonts/manrope-latin-wght-normal.woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bg: #fbf9f2;
+  --text: #132945;
+  --muted: #394960;
+  --panel: #fff;
+  --accent: #b7341c;
+  --line: #d1d1c7;
+}
+body {
+  font-family: Manrope, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+nav {
+  background: var(--bg);
+}
+.brand {
+  font-size: 19px;
+  letter-spacing: -0.05em;
+}
+.brand::after {
+  content: ".";
+  color: #b7341c;
+}
+.nav-links {
+  flex-wrap: wrap;
+  font:
+    700 14px/1.5 Manrope,
+    Arial,
+    sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.nav-links a:hover,
+.brand:hover {
+  color: var(--accent);
+}
+h1 {
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1.07;
+  text-wrap: balance;
+}
+h2,
+h3 {
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+.lede {
+  font-size: clamp(18px, 2vw, 22px);
+}
+.card,
+.summary,
+.project,
+.cta {
+  border-radius: 0;
+}
+a.card:hover,
+a.project:hover {
+  border-color: var(--accent);
+}
+.article p,
+.article li,
+.article blockquote {
+  color: var(--text);
+}
+.flow,
+pre,
+pre code,
+.article pre code {
+  background: #1b201d;
+  color: #fafaf5;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+.button {
+  border-radius: 4px;
+  font:
+    700 14px/1.45 Manrope,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.button:hover {
+  background: #ba3809;
+  color: white;
+}
+:focus-visible {
+  outline: 3px solid #2367de;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  nav {
+    position: static;
+  }
+  .nav-links {
+    gap: 8px 16px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@font-face {
+  font-family: News;
+  src: url("./fonts/newsreader-latin-wght-normal.woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+h1,
+h2,
+h3,
+.brand {
+  font-family: News, Georgia, serif;
+  font-weight: 490;
+  letter-spacing: -0.043em;
+}
+.brand {
+  font-size: 23px;
+}
+main {
+  max-width: 940px;
+}
+.card,
+.project,
+.cta {
+  border: none;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  padding: 24px 0;
+}
+.grid {
+  column-gap: 32px;
+}
+h3 {
+  font-size: 26px;
+}
+.article p,
+.article li {
+  color: var(--muted);
+}
+.article a,
+.article a:visited {
+  color: var(--accent);
+}
+.nav-links a:hover {
+  color: var(--accent);
+}
