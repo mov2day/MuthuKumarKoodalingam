@@ -52,11 +52,13 @@
     <main>
       <div class="eyebrow">Open source · VS Code · Karate DSL</div>
       <h1>Karate Workbench</h1>
-      <p class="lede">I built mutation testing into the extension to check whether handwritten and AI-generated tests detect defects. It changes response fields, values and collection sizes, then replays the original assertions. A surviving mutation tells the author exactly what to investigate.</p>
-      <div class="summary">The extension generates Karate scenarios from OpenAPI and Postman collections, measures contract coverage and helps diagnose CI failures. Mutation testing checks the strength of the resulting assertions.</div>
-
-      <h2>When the report itself needs testing</h2>
-      <p>In the 2.5.0 release review, I checked whether the installed extension could distinguish a verified pass from incomplete results. <a href="/#release">Read the release decision</a>.</p>
+      <p class="lede">I built Karate Workbench to help engineers write, run and review API tests in VS Code. It imports API definitions from OpenAPI and Postman and maps scenarios to contract operations.</p>
+      <h2>Would the test catch a wrong value?</h2>
+      <p>Imagine a shipment API returns <code>DELIVERED</code> when the expected status is <code>IN_TRANSIT</code>. A test that checks only the HTTP status and the presence of a string will still pass.</p>
+      <p>Mutation testing changes fields, values or collection sizes in a response and replays the original assertions. If a change goes undetected, the author can decide whether that behaviour matters and add a more specific assertion.</p>
+      <h2 id="release">Checking the 2.5.0 test report</h2>
+      <p>During regression testing, I checked two ways a report could give false confidence. When only part of the scenario data was readable, the extension marked the result as partial. When no fresh report was available, it marked the run as unverified.</p>
+      <p>The Linux checks exercised the CLI, Maven and Gradle. On Windows and macOS, the checks covered the installed editor extension. <a href="https://github.com/mov2day/KaratePlugin/commit/134d054a799abea612ab43b6551aa2e1cfba11d9">View the tested revision</a>.</p>
       <p><a href="https://open-vsx.org/extension/MuthuKumarKoodalingam/karate-test-generator">8,500+ downloads on Open VSX</a></p><h2>What it brings together</h2>
       <div class="grid">
         <div class="card"><h3>Create and import</h3><p>Build Karate tests from OpenAPI, Postman, HAR, GraphQL, documentation and recorded workflows, with deterministic generation available without AI.</p></div>
@@ -68,7 +70,7 @@
       </div>
 
       <h2>Evidence-first design</h2>
-      <p>The design separates signals that are easy to conflate: a passing scenario is execution evidence, while OpenAPI operation mapping is coverage evidence. AI-assisted changes are treated as proposals to validate rather than a replacement for repository-aware rules.</p>
+      <p>A passing scenario tells you which assertions held during a run. Mapping scenarios to OpenAPI operations shows which endpoints those tests exercise. Mutation testing adds a third question. Which response changes would those assertions catch?</p>
       <div class="flow">API contract + repository context
         ↓
 Discover existing scenarios and project runners

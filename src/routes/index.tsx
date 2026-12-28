@@ -8,13 +8,13 @@ const projects = [
   [
     "Karate Workbench",
     "VS Code extension · 8,500+ Open VSX downloads",
-    "I built mutation testing into the extension to check whether handwritten and AI-generated tests detect defects. It changes response fields, values and collection sizes, then replays the original assertions. A surviving mutation tells the author exactly what to investigate.",
+    "I built a VS Code extension that generates Karate tests from API specifications. Its mutation testing feature changes a response and replays the assertions to show which changes the test misses.",
     "projects/karate-test-management/",
   ],
   [
     "QAControlTower",
     "Agent governance · Prototype",
-    "I separated the agent that writes a change from the model that reviews it. The controller limits tool access and records command output and exit codes so a human can check the result independently.",
+    "In this prototype, a coding agent proposes a change and a second model reviews it. A human can inspect the diff, command output and exit code before deciding whether to accept the change.",
     "https://github.com/mov2day/QAControlTower",
   ],
   [
@@ -46,7 +46,7 @@ const experience = [
     "GLS IT Services",
     "Senior QA Engineer",
     "2022 – Present",
-    "I define test strategy across seven logistics applications and support ten QA engineers. I run Espresso and Appium workshops, lead performance testing with k6 and built a Python and Grafana dashboard for live results. I also developed reusable GitHub Copilot skills for QA and piloted Playwright workflows in VS Code.",
+    "Alongside Android automation, I lead performance testing with k6. I built a Python and Grafana dashboard so teams can follow results during a run. I also developed reusable QA skills for GitHub Copilot and piloted Playwright workflows in VS Code.",
   ],
   [
     "Capgemini",
@@ -127,122 +127,102 @@ function Frankfurt() {
     </span>
   );
 }
-const decisions = [
+const studies = [
   {
-    label: "Mobile architecture",
-    context: "GLS IT Services · Android test strategy",
-    title: "Moving checks off the device cut execution time by 28%.",
-    lead: "I define test strategy for seven logistics applications across three squads. The most consequential Android decision was where to run each check. An end-to-end failure could mean a screen defect, a dependency problem or an issue with the device itself.",
-    decision:
-      "I moved component checks to Robolectric and kept Appium for journeys that need the integrated application.",
+    id: "android",
+    label: "Android testing at GLS",
+    context: "GLS IT Services · Senior QA Engineer",
+    title: "Which Android tests need a device?",
+    lead: "A screen can show the wrong information even when the API returns the right data. To isolate that kind of defect, I want to control the response and test how the screen handles it. To check the handoff between the app and the service, I need both running together.",
     rows: [
       [
-        "Component boundary",
-        "I built an Android framework with mock dependencies. A test can supply a specific service response and verify the screen’s behaviour without waiting for a shared backend to reproduce that state.",
+        "Component tests",
+        "I built an Android framework with mock dependencies. With Robolectric, we can supply a specific response and check the screen on the JVM without setting up a device or waiting for the backend to reach a particular state.",
       ],
       [
-        "Residual risk",
-        "A mock can reproduce an assumption that the real service no longer satisfies. I keep end-to-end coverage where the handoff between components is part of the risk.",
+        "End-to-end tests",
+        "I kept Appium for journeys that cross those boundaries. A component test can pass against a mock even when the real service has changed its response.",
       ],
       [
-        "Team adoption",
-        "I support ten QA engineers and run workshops on Espresso and Appium. The question I ask when reviewing a new scenario is which dependency has to be real for the test to catch the defect.",
+        "Across squads",
+        "I support ten QA engineers across three squads. In Espresso and Appium workshops, I help engineers choose where to test a feature and which dependencies the test needs.",
       ],
     ],
-    more: "Rebalancing component and end-to-end coverage reduced test execution time by 28%. The Android framework covered 87% of requirements in scope and saved six hours per regression cycle. The 87% refers to requirements mapped to tests, not lines of code.",
-    links: [["Career history", "#experience"]],
+    result:
+      "Rebalancing the suite between Robolectric and Appium reduced test execution time by 28%.",
+    detail:
+      "The Android framework covered 87% of the requirements in scope and saved six hours per regression cycle.",
   },
   {
-    label: "Release assurance",
-    context: "Karate Workbench 2.5.0 · Release review",
-    title: "Three expected failures. Two misleading reports.",
-    lead: "I was evaluating whether engineers could trust the result shown by the installed VS Code extension. The critical risk was a run that appeared successful when the underlying evidence was incomplete.",
-    decision:
-      "I recommended proceeding within the verified Linux scope. The macOS and Windows checks supported a narrower claim about editor integration.",
+    id: "devices",
+    label: "Medical devices at HCL",
+    context: "HCL Technologies · Senior Technical Lead",
+    title: "Automating physical tests for infusion devices",
+    lead: "Some checks required a physical interaction with the device. Even with the test logic automated, a run still needed a machine that was available and equipped to carry out that interaction.",
     rows: [
       [
-        "Failure detection",
-        "Nine runs produced 594 scenario executions. I expected 591 to pass and three to fail deliberately. A green result for any of those three would have called the reporting path into question.",
+        "Test framework",
+        "I designed a shared Robot Framework platform for the teams writing infusion-device tests. It gave them a common way to define and run scenarios.",
       ],
       [
-        "Evidence integrity",
-        "I checked two cases that previously appeared green. A report with only 58 readable scenarios now showed partial results. A run with no fresh evidence showed an unverified result.",
+        "Physical interaction",
+        "I introduced robotic arms to perform the physical steps in device tests. That let us exercise the hardware as part of an automated run.",
       ],
       [
-        "Platform limits",
-        "The Linux checks exercised the CLI, Maven and Gradle with recording enabled and disabled. Windows and macOS passed installed-editor acceptance in CI. Full runtime parity still required equivalent tests on both platforms.",
+        "Scheduling",
+        "I built a scheduler that assigned runs to available test machines and added monitoring so the team could follow execution.",
       ],
     ],
-    more: "I kept the scope of the final retest explicit. It covered the last outstanding fix and standard regression. Earlier fixes retained their own verification records from the builds on which they were tested.",
-    links: [
-      [
-        "Review the revision",
-        "https://github.com/mov2day/KaratePlugin/commit/134d054a799abea612ab43b6551aa2e1cfba11d9",
-      ],
-      ["CI results", "https://github.com/mov2day/KaratePlugin/actions/runs/51841168326"],
-    ],
-  },
-  {
-    label: "AI governance",
-    context: "QAControlTower · Independent prototype",
-    title: "Who can change what counts as a pass?",
-    lead: "A coding agent with write access to the application and its tests can resolve a failure by fixing the code, weakening the assertion or skipping the test. The next run can exit successfully in all three cases.",
-    decision:
-      "I separated the authority to propose a change, execute it and accept the result. A human owns the final decision.",
-    rows: [
-      [
-        "Tool access",
-        "The agent proposes a plan. The controller enforces the approved tools and file boundaries. A request to change a file outside that scope can be refused even if the agent decides the edit would help.",
-      ],
-      [
-        "Execution record",
-        "The controller records the command output and exit code. A failed run goes to review. The agent cannot keep retrying and rewriting the test until it passes.",
-      ],
-      [
-        "Independent review",
-        "A second model reviews the implementation. The human reviewer can compare the original requirement with the diff and the complete execution record before accepting the change.",
-      ],
-    ],
-    more: "Two models can share the same misunderstanding. For a business-critical rule, I’d keep the expected outcome under separate ownership and require explicit review whenever that expectation changes.",
-    links: [["View the prototype", "https://github.com/mov2day/QAControlTower"]],
+    result:
+      "I led and mentored more than 20 engineers and worked with client leadership on a multiyear automation roadmap.",
+    detail: "",
   },
 ] as const;
-function Decisions() {
+function CaseStudies() {
   const [active, select] = useState(0);
   useEffect(() => {
     function sync() {
-      if (location.hash === "#release") {
-        select(1);
+      const hash = location.hash.slice(1);
+      if (hash === "release") {
+        location.replace(base + "projects/karate-test-management/#release");
+        return;
+      }
+      const index = studies.findIndex(({ id }) => id === hash);
+      if (index >= 0 || hash === "principles") {
+        select(Math.max(0, index));
         document.getElementById("principles")?.scrollIntoView();
-      } else if (location.hash === "#principles") select(0);
+      }
     }
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
-  const item = decisions[active]!;
+  const item = studies[active]!;
   return (
-    <section id="principles" aria-label="Engineering decisions">
+    <section id="principles" aria-labelledby="case-heading">
       <div className="review">
         <aside>
-          <h2>
-            Engineering
-            <br /> decisions
-          </h2>
+          <h2 id="case-heading">Case studies</h2>
           <div role="group" aria-label="Choose a case study">
-            {decisions.map(({ label }, i) => (
-              <button key={label} aria-pressed={i === active} onClick={() => select(i)}>
+            {studies.map(({ label, id }, i) => (
+              <button
+                key={id}
+                aria-pressed={i === active}
+                onClick={() => {
+                  location.hash = id;
+                }}
+              >
                 {label}
                 <span aria-hidden="true">{i === active ? "→" : ""}</span>
               </button>
             ))}
           </div>
         </aside>
-        <article aria-live="polite" key={active}>
+        <article aria-live="polite">
           <small>{item.context}</small>
           <h3>{item.title}</h3>
           <p>{item.lead}</p>
-          <blockquote>{item.decision}</blockquote>
+          <p className="outcome">{item.result}</p>
           <dl>
             {item.rows.map(([heading, body]) => (
               <div key={heading}>
@@ -251,14 +231,7 @@ function Decisions() {
               </div>
             ))}
           </dl>
-          <p>{item.more}</p>
-          <div className="refs">
-            {item.links.map(([label, href]) => (
-              <a href={href} key={href}>
-                {label} <Arrow />
-              </a>
-            ))}
-          </div>
+          {item.detail && <p>{item.detail}</p>}
         </article>
       </div>
     </section>
@@ -318,8 +291,9 @@ export function Portfolio() {
             </h1>
             <h2>Senior QA Engineer at GLS IT Services</h2>
             <p>
-              I define test strategy for seven logistics applications across three squads. I also
-              build tools to verify AI-generated tests and govern what coding agents can change.
+              I lead test strategy for seven logistics applications across three squads. Outside
+              GLS, I build open-source tools for API testing and explore how engineers can review
+              AI-generated changes.
             </p>
             <div className="social">
               <a href={github}>
@@ -332,13 +306,13 @@ export function Portfolio() {
             </div>
           </div>
         </section>
-        <Decisions />
+        <CaseStudies />
         <section id="projects" className="spread">
           <div>
             <h2>Developer tools</h2>
             <p>
-              I build tools around gaps I’ve encountered in 14 years of quality engineering. A
-              passing test can miss a defect. A successful command can conceal a weakened assertion.
+              My open-source work focuses on what a test actually checks, how teams investigate
+              failures and where AI-assisted changes need human review.
             </p>
           </div>
           <div>
@@ -398,8 +372,8 @@ export function Portfolio() {
         <div>
           <h2>Get in touch</h2>
           <p>
-            I’m interested in hands-on engineering roles where I can shape test architecture across
-            teams, build developer tools and define how organisations verify AI-generated changes.
+            I’m interested in Principal QA and Test Automation Architect roles where I can work
+            across teams and stay hands-on with mobile testing, CI pipelines and developer tools.
           </p>
           <a href={"mailto:" + email}>
             {email} <Arrow />
